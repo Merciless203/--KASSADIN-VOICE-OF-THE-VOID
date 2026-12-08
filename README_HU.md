@@ -2,6 +2,10 @@
 
 Ez a csomag a VST3 plugin **forrásprojektje**, nem kész, tesztelt Windows bináris.
 
+## Változások (hibajavítás)
+- CMake: statikus VC++ runtime (/MT), hogy ne kelljen a VC++ Redistributable.
+- Reverb: dry szint 1.0, wet az aktivációval skálázva (nincs hangerőugrás).
+
 ## Mit tartalmaz?
 - JUCE 8 / CMake alapú VST3 projekt
 - 9 paraméter, VST3 automatizálással és projektállapot-mentéssel

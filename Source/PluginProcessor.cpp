@@ -126,7 +126,7 @@ void KassadinAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juc
     juce::ScopedNoDenormals noDenormals;
     const int channels = buffer.getNumChannels();
     const int n = buffer.getNumSamples();
-    if (channels == 0) return;
+    if (channels == 0 || echoBuffer.getNumSamples() < 2) return;
 
     const float depth = getParam ("depth");
     const float width = getParam ("width");
@@ -210,11 +210,12 @@ void KassadinAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juc
         }
     }
 
-    if (activation > 0.001f)
     {
+        // A reverb mindig fut (a lecsengés nem vágódik el), a dry jel 100%-on marad,
+        // csak a wet rész függ az aktivációtól -> nincs hangerőugrás / kattogás.
         juce::dsp::AudioBlock<float> block (buffer);
         juce::dsp::ProcessContextReplacing<float> ctx (block);
-        reverb.setParameters ({ 0.72f, 0.55f, 0.35f + 0.35f * echo, 0.25f, 0.0f, 0.0f });
+        reverb.setParameters ({ 0.72f, 0.55f, (0.20f + 0.25f * echo) * activation, 1.0f, 0.0f, 0.0f });
         reverb.process (ctx);
     }
 }
@@ -236,8 +237,4 @@ void KassadinAudioProcessor::setStateInformation (const void* data, int size)
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
     return new KassadinAudioProcessor();
-}
-juce::AudioProcessorEditor* KassadinAudioProcessor::createEditor()
-{
-    return new KassadinAudioProcessorEditor (*this);
 }
