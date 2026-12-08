@@ -1,0 +1,19 @@
+name: Windows VST3 build
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+      - name: Build VST3
+        run: cmake --build build --config Release --target KassadinVoiceOfTheVoid_VST3
+      - name: Upload VST3 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KASSADIN-VST3-Windows-x64
+          path: build/KassadinVoiceOfTheVoid_artefacts/Release/VST3/**
