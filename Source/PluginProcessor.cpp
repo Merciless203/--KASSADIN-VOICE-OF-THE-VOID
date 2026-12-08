@@ -238,3 +238,7 @@ juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
     return new KassadinAudioProcessor();
 }
+juce::AudioProcessorEditor* KassadinAudioProcessor::createEditor()
+{
+    return new KassadinAudioProcessorEditor (*this);
+}
